@@ -26,7 +26,9 @@ import { BPS, runBars, type BarsState, type OrderInput } from './vendor/makefun-
 /** Preferred opening book, highest beta first; filled from the universe if absent. */
 const PREFERRED = ['FARTCOIN', 'POPCAT', 'WIF', 'RAY'];
 const BOOK_SIZE = 4;
-/** Trailing stop distance below the highest close since entry. */
+/** Trailing stop distance below the highest close since entry (3.5%:
+ *  wide enough to survive ordinary hourly noise on high-beta symbols,
+ *  tight enough to exit a genuine down-leg well inside the drawdown cap). */
 const STOP = 0.035;
 /** Stop multiplier while the median symbol trends up over 12 bars. */
 const REGIME_WIDEN = 1.6;
